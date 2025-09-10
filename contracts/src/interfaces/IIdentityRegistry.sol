@@ -82,6 +82,7 @@ interface IIdentityRegistry is IENSIdentityRegistry, IExtendedResolver {
     struct AgentInfo {
         uint256 agentId;
         string agentEndpoint;
+        string agentName;
         address agentAddress;
     }
 

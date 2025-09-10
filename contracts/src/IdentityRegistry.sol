@@ -203,6 +203,7 @@ contract IdentityRegistry is IIdentityRegistry {
         agentInfo = AgentInfo({
             agentId: agentId,
             agentEndpoint: record.endpoint,
+            agentName: record.name,
             agentAddress: record.owner
         });
     }
@@ -222,6 +223,7 @@ contract IdentityRegistry is IIdentityRegistry {
         agentInfo = AgentInfo({
             agentId: agentId,
             agentEndpoint: record.endpoint,
+            agentName: record.name,
             agentAddress: record.owner
         });
     }
@@ -239,6 +241,7 @@ contract IdentityRegistry is IIdentityRegistry {
         agentInfo = AgentInfo({
             agentId: agentId,
             agentEndpoint: record.endpoint,
+            agentName: record.name,
             agentAddress: record.owner
         });
     }
