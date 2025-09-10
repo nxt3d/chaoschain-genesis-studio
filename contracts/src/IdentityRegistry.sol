@@ -260,16 +260,6 @@ contract IdentityRegistry is IIdentityRegistry {
         return _records[agentId].owner != address(0);
     }
 
-    // ============ ENS-Compatible Functions ============
-    
-    /**
-     * @inheritdoc IIdentityRegistry
-     */
-    function getCoinType() external view returns (uint256) {
-        return coinType;
-    }
-    
-
     // ============ ENS Resolver Interface Implementation ============
     
     /**
