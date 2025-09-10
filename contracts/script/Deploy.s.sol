@@ -22,9 +22,17 @@ contract Deploy is Script {
         console.log("Deployer:", vm.addr(deployerPrivateKey));
         
         // Deploy IdentityRegistry first (no dependencies)
+        // Using coin type 60 for Ethereum addresses (standard ENS coin type)
         console.log("\n1. Deploying IdentityRegistry...");
-        IdentityRegistry identityRegistry = new IdentityRegistry();
+        IdentityRegistry identityRegistry = new IdentityRegistry(
+            60,                                    // coinType
+            "eth.8004x.eth",                      // protectedAddressKey
+            "eth.mcp-x.endpoint"                  // protectedEndpointKey
+        );
         console.log("IdentityRegistry deployed at:", address(identityRegistry));
+        console.log("Coin type:", identityRegistry.coinType());
+        console.log("Protected address key:", identityRegistry.protectedAddressKey());
+        console.log("Protected endpoint key:", identityRegistry.protectedEndpointKey());
         
         // Deploy ReputationRegistry (depends on IdentityRegistry)
         console.log("\n2. Deploying ReputationRegistry...");
