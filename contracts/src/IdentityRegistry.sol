@@ -408,6 +408,21 @@ contract IdentityRegistry is IIdentityRegistry {
     }
     
     /**
+     * @dev Returns the name associated with an ENS node.
+     * @param node The ENS node to query.
+     * @return The associated name.
+     */
+    function name(bytes32 node) public view returns (string memory) {
+        uint256 agentId = uint256(node);
+        Record storage record = _records[agentId];
+        if (record.owner == address(0)) {
+            return "";
+        }
+        
+        return record.name;
+    }
+    
+    /**
      * @dev Sets the text data associated with an ENS node and key.
      * @param node The node to update.
      * @param key The key to set.
@@ -439,12 +454,12 @@ contract IdentityRegistry is IIdentityRegistry {
 
     /**
      * @dev Performs ENS name resolution for the supplied name and resolution data (ENSIP-10).
-     * @param name The name to resolve, in normalised and DNS-encoded form.
+     * @param nameParam The name to resolve, in normalised and DNS-encoded form.
      * @param data The resolution data, as specified in ENSIP-10.
      * @return The result of resolving the name.
      */
     function resolve(
-        bytes calldata name,
+        bytes calldata nameParam,
         bytes calldata data
     ) external view returns (bytes memory) {
         // Extract the selector from the data
@@ -465,6 +480,10 @@ contract IdentityRegistry is IIdentityRegistry {
         } else if (selector == CONTENTHASH_SELECTOR) { // contenthash(bytes32)
             (bytes32 node) = abi.decode(data[4:], (bytes32));
             bytes memory result = contenthash(node);
+            return abi.encode(result);
+        } else if (selector == NAME_SELECTOR) { // name(bytes32)
+            (bytes32 node) = abi.decode(data[4:], (bytes32));
+            string memory result = name(node);
             return abi.encode(result);
         }
         

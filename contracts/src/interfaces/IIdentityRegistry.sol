@@ -6,6 +6,7 @@ bytes4 constant ADDR_SELECTOR = 0x3b3b57de;  // addr(bytes32)
 bytes4 constant ADDR_COINTYPE_SELECTOR = 0xf1cb7e06;  // addr(bytes32,uint256)
 bytes4 constant TEXT_SELECTOR = 0x59d1d43c;  // text(bytes32,string)
 bytes4 constant CONTENTHASH_SELECTOR = 0xbc1c58d1;  // contenthash(bytes32)
+bytes4 constant NAME_SELECTOR = 0x691f3431;  // name(bytes32)
 
 /**
  * @title IENSIdentityRegistry
@@ -17,6 +18,7 @@ interface IENSIdentityRegistry {
     function addr(bytes32 node, uint256 coinType) external view returns (bytes memory);
     function contenthash(bytes32 node) external view returns (bytes memory);
     function text(bytes32 node, string memory key) external view returns (string memory);
+    function name(bytes32 node) external view returns (string memory);
  
     function setAddr(bytes32 node, address addr) external;
     function setAddr(bytes32 node, uint256 coinType, bytes calldata a) external;
